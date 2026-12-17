@@ -17,7 +17,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-          cache: "pip"
 
       - name: Install dependencies
         run: |
@@ -26,7 +25,7 @@ jobs:
 
       - name: Build Nexsus.exe
         run: |
-          pyinstaller --onefile --clean --name Nexsus Nexsus.py
+          pyinstaller --onefile --clean --hidden-import win32crypt --hidden-import Crypto.Cipher.AES --name Nexsus Nexsus.py
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
